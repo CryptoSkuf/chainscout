@@ -27,6 +27,7 @@ from sections import SEC, SECTIONS  # noqa: E402
 from checker import CHECK_JS, CHECK_UI  # noqa: E402
 from locales import HREFLANG_LANGS, HTML_LANG, LANGS, STRINGS, lang_attrs  # noqa: E402
 from prelanding import PRE  # noqa: E402
+from i18n_extend import extend  # noqa: E402
 from howto import HOWTO, HOWTO_UI  # noqa: E402
 from exchanges import EXCHANGES, TAGS as EX_TAGS, UI as EX_UI  # noqa: E402
 
@@ -34,7 +35,7 @@ DEFAULT_BASE = "https://example.com"
 # Порядок разделов: сначала безопасность, потом всё остальное от простого к сложному.
 ORDER = ["safety", "market", "research", "sentiment", "onchain"]
 LEVEL_DOTS = {"beginner": 1, "intermediate": 2, "advanced": 3}
-OG_LOCALE = {"en": "en_US", "fr": "fr_FR", "id": "id_ID", "vi": "vi_VN", "sw": "sw_KE", "simple": "en_US"}
+OG_LOCALE = {"en": "en_US", "fr": "fr_FR", "id": "id_ID", "vi": "vi_VN", "sw": "sw_KE", "hi": "hi_IN", "tr": "tr_TR", "simple": "en_US"}
 
 # --------------------------------------------------------------------------- тексты сайта
 SITE = {
@@ -285,6 +286,8 @@ SITE = {
     },
 
 }
+
+extend(SITE)
 
 # --------------------------------------------------------------------------- оформление
 CSS = """
@@ -649,7 +652,7 @@ def exchanges_section(lang: str) -> str:
     rows = "".join(exchange_row(e, lang) for e in EXCHANGES)
     btns = "".join(
         f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(U[k])}</button>'
-        for k in ("all", "africa", "sea")
+        for k in ("all", "africa", "sea", "india", "turkey")
     )
     return (
         f'<section id="exchanges" aria-labelledby="h-ex"><h2 id="h-ex">{esc(U["title"])}</h2>'
@@ -1224,6 +1227,7 @@ def load_tools(cfg: dict) -> list[dict]:
     for path in (HERE / "catalog.json", HERE.parent / "catalog.json"):
         if path.exists():
             catalog = json.loads(path.read_text("utf-8"))
+            extend(catalog)
             break
     else:
         sys.exit("catalog.json не найден рядом со скриптом")

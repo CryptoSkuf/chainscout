@@ -27,7 +27,7 @@ def main():
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()
-            for lang in ("en", "fr", "id", "vi", "sw", "simple"):
+            for lang in ("en", "fr", "id", "vi", "sw", "hi", "tr", "simple"):
                 for net, addr, kind in (("1", EVM, "evm"), ("tron", TRON, "tron"), ("solana", SOL, "sol")):
                     pg = b.new_page()
                     errs = []

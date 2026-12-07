@@ -139,6 +139,10 @@ SEC = {
 # Раздел «Проверка токена»: тексты лежат в checker.py рядом со скриптом страницы.
 from checker import CHECK_SEC  # noqa: E402
 
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(SEC)
+
 for _lang, (_sec, _count) in CHECK_SEC.items():
     SEC[_lang]["check"] = _sec
     SEC[_lang]["check_count"] = _count

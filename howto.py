@@ -141,6 +141,9 @@ HOWTO.update(HOWTO_D)
 from howto_more_e import HOWTO_E  # noqa: E402
 
 HOWTO.update(HOWTO_E)
+from howto_more_f import HOWTO_F  # noqa: E402
+
+HOWTO.update(HOWTO_F)
 
 # Simple English: отдельный файл, подмешиваем в общие словари.
 from howto_simple import HOWTO_SIMPLE, HOWTO_UI_SIMPLE  # noqa: E402
@@ -148,3 +151,8 @@ from howto_simple import HOWTO_SIMPLE, HOWTO_UI_SIMPLE  # noqa: E402
 HOWTO_UI["simple"] = HOWTO_UI_SIMPLE
 for _tool, _text in HOWTO_SIMPLE.items():
     HOWTO[_tool]["lang"]["simple"] = _text
+
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(HOWTO_UI)
+_extend(HOWTO)

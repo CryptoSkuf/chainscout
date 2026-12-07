@@ -332,6 +332,11 @@ CHECK_SEC = {
 }
 
 # Скрипт страницы. __T__ заменяется JSON с текстами нужного языка, __BASE__ путём к корню сайта.
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(CHECK_UI)
+_extend(CHECK_SEC)
+
 CHECK_JS = r"""
 (function () {
   var T = __T__;

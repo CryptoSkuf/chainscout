@@ -708,6 +708,9 @@ GUIDES.update(GUIDES_I)
 from guides_more_j import GUIDES_J  # noqa: E402
 
 GUIDES.update(GUIDES_J)
+from guides_more_k import GUIDES_K  # noqa: E402
+
+GUIDES.update(GUIDES_K)
 
 # Темы разделов сайта: какой гид к какому разделу относится (используют сайт и бот).
 SECTION_GUIDES = {
@@ -717,7 +720,7 @@ SECTION_GUIDES = {
         "why-aml-check",
     ],
     "tools": ["start-here", "ai-tools-crypto-research", "on-chain-data-basics", "track-whale-wallets"],
-    "money": ["buy-crypto-safely", "send-money-home-stablecoins"],
+    "money": ["buy-crypto-safely", "send-money-home-stablecoins", "india-crypto-guide", "turkey-crypto-guide"],
     "earn": [
         "airdrops-retrodrops-explained", "join-airdrops-safely", "token-sales-launchpads",
         "liquidity-pools-defi", "before-you-join-checklist",
@@ -730,3 +733,8 @@ from guides_simple_earn import SIMPLE_EARN  # noqa: E402
 for _slug, _d in SIMPLE_EARN.items():
     GUIDES[_slug]["lang"]["simple"] = _d["lang"]
     GUIDES[_slug]["short"]["simple"] = _d["short"]
+
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(GUIDE_UI)
+_extend(GUIDES)

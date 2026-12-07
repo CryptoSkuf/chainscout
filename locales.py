@@ -10,6 +10,8 @@ LANGS = {
     "id": "Bahasa Indonesia",
     "vi": "Tiếng Việt",
     "sw": "Kiswahili",
+    "hi": "हिन्दी",
+    "tr": "Türkçe",
     "simple": "Simple English",
 }
 
@@ -334,3 +336,7 @@ STRINGS = {
         "cat_safety": "🛡 Scam & safety checks",
     },
 }
+
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(STRINGS)

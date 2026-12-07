@@ -85,6 +85,9 @@ def load_catalog() -> list[dict]:
         assert x["level"] in LEVELS, f"{x['id']}: bad level"
         assert x["url"].startswith("https://"), f"{x['id']}: url must be https"
         assert x["desc"].get("en"), f"{x['id']}: english description required"
+    from i18n_extend import extend
+
+    extend(items)
     return items
 
 

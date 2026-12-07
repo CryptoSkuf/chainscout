@@ -358,5 +358,31 @@
       "sw": "Block explorer ya Ethereum: miamala, lebo za anwani na orodha ya washikiliaji wakubwa wa tokeni.",
       "simple": "The Ethereum block explorer: transactions, address labels and the list of the biggest holders of a token."
     }
+  },
+  {
+    "id": "koinx",
+    "name": "KoinX",
+    "category": "research",
+    "level": "beginner",
+    "url": "https://www.koinx.com/",
+    "affiliate_url": "",
+    "sponsor": false,
+    "checked": null,
+    "desc": {
+      "en": "India-focused crypto tax reports: Schedule VDA summary, TDS summary and exchange imports. A paid tool; check the numbers with an accountant."
+    }
+  },
+  {
+    "id": "spklists",
+    "name": "SPK crypto provider lists",
+    "category": "safety",
+    "level": "beginner",
+    "url": "https://spk.gov.tr/kurumlar/kripto-varlik-hizmet-saglayicilar",
+    "affiliate_url": "",
+    "sponsor": false,
+    "checked": null,
+    "desc": {
+      "en": "The Turkish regulator's official lists of crypto platforms: those in operation (provisional) and those in liquidation. Use it to check a platform before you deposit."
+    }
   }
 ]

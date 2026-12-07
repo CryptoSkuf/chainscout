@@ -15,9 +15,11 @@ SAMPLES = {
     "id": ("Gandakan uang Anda, pasti untung! Buruan, hubungi admin, kirim frasa pemulihan dan pasang aplikasi AnyDesk", {"payfirst", "guarantee", "urgent", "dm", "seed", "remote"}),
     "vi": ("Nhân đôi tiền, chắc chắn lãi! Nhanh tay, gửi cụm từ khôi phục, cài đặt ứng dụng TeamViewer", {"payfirst", "guarantee", "urgent", "seed", "remote"}),
     "sw": ("Faida ya uhakika, bila hatari! Haraka, tuma pesa kwanza, wasiliana na admin, ufunguo wa siri", {"guarantee", "urgent", "payfirst", "dm", "seed"}),
+    "hi": ("गारंटी वाला पक्का मुनाफा! आखिरी मौका, पहले पैसे भेजें, मुझे मैसेज करें, अपनी सीड फ्रेज बताएं और एनीडेस्क इंस्टॉल करें", {"guarantee", "urgent", "payfirst", "dm", "seed", "remote"}),
+    "tr": ("Kesin kazanç, risksiz! Son fırsat, önce ödeme yapın, bana yazın, gizli anahtarınızı paylaşın, uygulamayı indirin", {"guarantee", "urgent", "payfirst", "dm", "seed", "remote"}),
 }
 CLEAN = ["Hello, I would like to learn how staking works and what a wallet is.", "Bonjour, j'aimerais comprendre ce qu'est une blockchain.",
-         "Saya ingin belajar cara kerja Bitcoin.", "Tôi muốn tìm hiểu về Ethereum.", "Nataka kujifunza kuhusu Bitcoin."]
+         "Saya ingin belajar cara kerja Bitcoin.", "Tôi muốn tìm hiểu về Ethereum.", "Nataka kujifunza kuhusu Bitcoin.", "मैं बिटकॉइन और वॉलेट के बारे में सीखना चाहता हूँ।", "Bitcoin ve cüzdan nasıl çalışır, öğrenmek istiyorum."]
 BAD_WORDS = ("is safe", "est sûr", "aman.", "an toàn.", "ni salama.")
 
 

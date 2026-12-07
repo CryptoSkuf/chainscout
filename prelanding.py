@@ -201,3 +201,8 @@ MISSION = {
 }
 for _k, _v in MISSION.items():
     PRE[_k].update(_v)
+
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(PRE)
+_extend(SOON)

@@ -21,6 +21,22 @@ RULES = {
     "easy": ("warn", r"no\s+experience|easy\s+money|get\s+rich|work\s+from\s+home|earn\s+\$?\d+[\d,]*\s*(a|per|/)\s*(day|hour|week)|sans\s+exp[eé]rience|argent\s+facile|tanpa\s+pengalaman|uang\s+mudah|kh[oô]ng\s+c[aầ]n\s+kinh\s+nghi[eệ]m|ki[eế]m\s+ti[eề]n\s+d[eễ]|bila\s+uzoefu|pesa\s+rahisi"),
 }
 
+# Дополнительные шаблоны для хинди (деванагари и латиница-«хинглиш») и турецкого. Добавляются к шаблонам выше через «|».
+_EXTRA = {
+    "seed": r"सीड\s*फ्रे[ज़ज]|प्राइवेट\s*की|निजी\s*कुंजी|गुप्त\s*(वाक्य|शब्द)|kurtarma\s*(ifadesi|kelimeleri)|gizli\s*(anahtar|kelimeler|ifade)|[öo]zel\s*anahtar|12\s*kelime|24\s*kelime",
+    "payfirst": r"पहले[^\n]{0,30}(भेजो|भेजें|जमा|डालो|भुगतान)|पैसे\s*(दोगुना|डबल)|दोगुना\s*(करो|पैसे)|pehle\s*(paise|paisa|payment)|paise\s*double|(önce|ilk\s+olarak)[^\n]{0,30}(öde|gönder|yatır)|(öde|gönder|yatır)[^\n]{0,40}(almak\s+için|çekmek\s+için)|ikiye\s*katla|iki\s*kat[ıi]na",
+    "remote": r"एनीडेस्क|टीमव्यूअर|स्क्रीन\s*शेयर|ऐप\s*(इंस्टॉल|डाउनलोड)|uzaktan\s*(erişim|bağlantı)|ekran\s*paylaş|uygulamay[ıi]\s*(indir|yükle)|apk\s*(indir|yükle)",
+    "guarantee": r"गारंटी|गारण्टी|पक्का\s*(मुनाफ़ा|मुनाफा|फायदा)|जोखिम\s*(मुक्त|नहीं)|बिना\s*जोखिम|pakka\s*(profit|munafa)|risksiz|riski\s*yok|kesin\s*(kazanç|kâr|kar)\b|%\s*100\s*kazanç",
+    "daily": r"\d+\s*%\s*(रोज़?|प्रतिदिन|हर\s*दिन|साप्ताहिक|हर\s*हफ्ते)|रोज़\s*की\s*कमाई|निष्क्रिय\s*आय|%\s*\d+\s*(günlük|haftalık|her\s*gün)|pasif\s*gelir|günlük\s*(kazanç|getiri)",
+    "urgent": r"आखिरी\s*मौका|सीमित\s*(समय|सीट|स्थान)|जल्दी\s*करें|आज\s*ही|अभी\s*(करें|जुड़ें)|son\s*(fırsat|şans)|sınırlı\s*(süre|kontenjan)|acele\s*et|hemen\s*(katıl|başla|yatır)|bugüne\s*özel",
+    "recruit": r"दोस्तों\s*को\s*(जोड़|इनवाइट|आमंत्रित)|रेफरल|टीम\s*बनाओ|डाउनलाइन|arkadaşlar[ıi]n[ıi]\s*(davet|getir)|referans\s*(kodu|ile)|ekip\s*kur",
+    "dm": r"मुझे\s*(मैसेज|डीएम|संदेश)|व्हाट्सएप|कस्टमर\s*(केयर|सपोर्ट)|एडमिन\s*से\s*(संपर्क|बात)|bana\s*(yaz|ulaş|mesaj)|özelden\s*(yaz|ulaş)|müşteri\s*temsilci|destek\s*ekibi",
+    "connect": r"वॉलेट\s*(कनेक्ट|वेरिफाई|सिंक|वैलिडेट)|अपना\s*वॉलेट\s*जोड़|cüzdan\w*\s*(bağla|doğrula|senkronize|eşleştir)",
+    "feeout": r"निकासी\s*(शुल्क|फीस|टैक्स)|विड्रॉल\s*(फीस|चार्ज|टैक्स)|निकालने\s*के\s*लिए\s*(टैक्स|शुल्क|फीस)|çekim\s*(ücreti|vergisi|komisyonu)|para\s*çekmek\s*için\s*(vergi|ücret|komisyon)",
+    "easy": r"बिना\s*(अनुभव|मेहनत|स्किल)|आसान\s*कमाई|घर\s*बैठे\s*(कमाओ|कमाएं|कमाई)|वर्क\s*फ्रॉम\s*होम|deneyim\s*gerekmez|tecrübe\s*gerekmez|kolay\s*para|evden\s*(çalış|kazan)|zengin\s*ol",
+}
+RULES = {k: (lvl, rx + "|" + _EXTRA[k] if k in _EXTRA else rx) for k, (lvl, rx) in RULES.items()}
+
 UI = {
     "en": {
         "btn": "🚩 Red flag check",
@@ -228,3 +244,7 @@ def analyze(text: str, lang: str, site_url: str = "https://chainscout.app") -> t
         [("url", ui["tool"], f"{site_url}/{lang}/check/")],
     ]
     return "\n".join(out), rows
+
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(UI)

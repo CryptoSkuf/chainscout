@@ -414,3 +414,7 @@ async def report(coin_id: str, lang: str, uid: int, skip_cooldown: bool = False)
         [("cb", ui["guide"], "gd:token-check-checklist:0")],
     ]
     return report_text(data, lang), rows
+
+from i18n_extend import extend as _extend  # noqa: E402
+
+_extend(COIN_UI)
